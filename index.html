@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Typeface for a Machines</title>
+    <title>Type for a Machine</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" defer></script>
@@ -12,11 +12,11 @@
   </head>
   <body>
     <main>
-      <h1>Typeface for a Machines</h1>
-      <p class="lede">A stroke-skeleton alphabet that you degrade, test, evolve, and compare.</p>
+      <h1>Type for a Machine</h1>
+      <p class="lede">An alphabet that you degrade, test, evolve, and compare.</p>
 
       <section>
-        <h2>1. Type and Degrade</h2>
+        <h2>1. Degrade</h2>
         <label>Text <input id="text" value="HELLO WORLD" maxlength="30"></label>
         <label>Typeface family <select id="fam"></select></label>
         <div id="sliders"></div>
@@ -24,31 +24,23 @@
         <canvas id="clean"></canvas>
         <p class="cap">What the camera sees</p>
         <canvas id="deg"></canvas>
-        <p class="cap">Every character in the alphabet</p>
-        <canvas id="chart"></canvas>
-        <p><button id="newdeg">New noise</button> <button id="png">Download PNG</button> <button id="json">Download glyphs JSON</button></p>
+        <p><button id="newdeg">New noise</button> <button id="png">Download PNG</button></p>
       </section>
 
       <section>
         <h2>2. Machine Reads It</h2>
-        <p>Runs OCR on 5 degraded copies of the text from section 1, once for every saved family and once in Arial as a control. Save families in section 3 to compare them here.</p>
+        <p>Runs OCR on 5 degraded copies of the text from section 1, once for every saved family and Arial as a control. Save new families in section 3 to compare them here.</p>
         <button id="machine">Run OCR test</button>
         <pre id="mout"></pre>
       </section>
 
       <section>
         <h2>3. Evolve</h2>
-        <ol class="how">
-          <li>Pick a letter, or the whole alphabet.</li>
-          <li>The program nudges the letter's points slightly to make a variant.</li>
-          <li>It degrades the variant and then the OCR reads the letters 6 times.</li>
-          <li>If the OCR is correct more often than not the variant replaces the old letter.</li>
-        </ol>
+        <p>Pick a letter, or the whole alphabet. Evolving changes the letter's points to make a variant. The OCR reads the letters 6 times and if it is right more oftern than not the variant replaces the old letter.</p>
         <label>Letters <select id="letter"></select></label>
         <label>Stay close to the normal shape: <b id="lamv">0.5</b> <input id="lam" type="range" min="0" max="2" step="0.1" value="0.5"></label>
         <label>Generations <input id="gens" type="number" min="1" max="100" value="10"></label>
         <p class="cap">Normal shape slider: 0 = anything goes (machine-friendly), 2 = barely changes (human-friendly).</p>
-        <p class="cap">Letters and digits can be evolved. Punctuation keeps its original shape but it is included in the exported font.</p>
         <button id="evolve">Evolve</button> <button id="stop">Stop</button> <button id="reset">Reset to original</button>
         <progress id="prog" value="0" max="1"></progress>
         <pre id="eout">Press Evolve to start. The letters update live.</pre>
@@ -57,14 +49,14 @@
         <p class="cap">The phrase from section 1 in the evolving alphabet</p>
         <canvas id="evtext"></canvas>
         <input id="famname" placeholder="e.g. machine-0.0"> <button id="save">Save as family</button>
-        <button id="otf">Download alphabet as font (.otf)</button>
-        <p class="cap">The font covers A–Z, 0–9 and all 32 ASCII punctuation marks, using the alphabet currently shown in section 1, with the thickness, width and spacing settings. Double-click the .otf to install it. The box below uses the exported font.</p>
+        <button id="otf">Download font (.otf)</button>
+        <p class="cap">The font uses the alphabet in section 1 with the settings applied. The box below shows the exported font.</p>
         <input id="fprev" value="Hello, world! 0123456789 (A&amp;B)" placeholder="Type to preview the exported font">
       </section>
 
       <section>
-        <h2>4. Human test</h2>
-        <p>Read degraded words and phrases of different lengths (some with digits and punctuation) using the family and settings above. At the end you see how you compare to the machine on the same images.</p>
+        <h2>4. Human Test</h2>
+        <p>Read degraded words and phrases using the family and settings above. At the end you see how you compare to the machine on the same words.</p>
         <label>Words per round <select id="hn"><option>8</option><option selected>12</option><option>20</option></select></label>
         <button id="hstart">Start</button>
         <div id="harea" hidden>
