@@ -142,15 +142,15 @@ function degrade(src, o, rnd) {
   return out;
 }
 const text = () => clean($('text').value);
-function refresh() { const c = renderText(text()); show(c, $('clean')); show(degrade(c, O, rng32(seed)), $('deg')); show(c, $('evtext')); drawChart(); }
+function refresh() { const c = renderText(text()); show(c, $('clean')); show(degrade(c, O, rng32(seed)), $('deg')); show(c, $('evtext')); } /*show(c, $('evtext')); drawChart(); }*/
 let seed = 1;
-function drawChart() {
-  const keys = Object.keys(BASE), rows = [];
-  for (let i = 0; i < keys.length; i += 13) rows.push(renderText(keys.slice(i, i + 13).join(''), O));
-  const c = $('chart'), g = c.getContext('2d'), rh = rows[0].height;
-  c.width = Math.max(...rows.map(r => r.width)); c.height = rows.length * rh;
-  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); rows.forEach((r, i) => g.drawImage(r, 0, i * rh));
-}
+// function drawChart() {
+//   const keys = Object.keys(BASE), rows = [];
+//   for (let i = 0; i < keys.length; i += 13) rows.push(renderText(keys.slice(i, i + 13).join(''), O));
+//   const c = $('chart'), g = c.getContext('2d'), rh = rows[0].height;
+//   c.width = Math.max(...rows.map(r => r.width)); c.height = rows.length * rh;
+//   g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); rows.forEach((r, i) => g.drawImage(r, 0, i * rh));
+// }
 
 let worker, curPsm;
 async function read(canvas, psm) {

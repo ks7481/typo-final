@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Typeface for a Machines</title>
+    <title>Type for a Machines</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/opentype.js/1.3.4/opentype.min.js" defer></script>
@@ -12,11 +12,11 @@
   </head>
   <body>
     <main>
-      <h1>Typeface for a Machines</h1>
-      <p class="lede">A stroke-skeleton alphabet that you degrade, test, evolve, and compare.</p>
+      <h1>Type for a Machines</h1>
+      <p class="lede">An alphabet that you degrade, test, evolve, and compare.</p>
 
       <section>
-        <h2>1. Type and Degrade</h2>
+        <h2>1. Degrade</h2>
         <label>Text <input id="text" value="HELLO WORLD" maxlength="30"></label>
         <label>Typeface family <select id="fam"></select></label>
         <div id="sliders"></div>
@@ -24,8 +24,8 @@
         <canvas id="clean"></canvas>
         <p class="cap">What the camera sees</p>
         <canvas id="deg"></canvas>
-        <p class="cap">Every character in the alphabet</p>
-        <canvas id="chart"></canvas>
+        <!-- <p class="cap">Every character in the alphabet</p>
+        <canvas id="chart"></canvas> -->
         <p><button id="newdeg">New noise</button> <button id="png">Download PNG</button> <button id="json">Download glyphs JSON</button></p>
       </section>
 
@@ -63,7 +63,7 @@
       </section>
 
       <section>
-        <h2>4. Human test</h2>
+        <h2>4. Human Test</h2>
         <p>Read degraded words and phrases of different lengths (some with digits and punctuation) using the family and settings above. At the end you see how you compare to the machine on the same images.</p>
         <label>Words per round <select id="hn"><option>8</option><option selected>12</option><option>20</option></select></label>
         <button id="hstart">Start</button>
