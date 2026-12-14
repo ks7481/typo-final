@@ -256,7 +256,6 @@ $('hin').onkeydown = async e => {
 
 const dl = (href, name) => { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); };
 $('png').onclick = () => dl($('clean').toDataURL(), 'machine-eyes.png');
-$('json').onclick = () => dl(URL.createObjectURL(new Blob([JSON.stringify(GL)], { type: 'application/json' })), 'glyphs.json');
 $('newdeg').onclick = () => { seed = Math.floor(Math.random() * 1e6); refresh(); };
 $('text').oninput = refresh;
 famMenu('Original'); refresh(); drawEvo('A');
