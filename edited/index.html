@@ -29,19 +29,14 @@
 
       <section>
         <h2>2. Machine Reads It</h2>
-        <p>Runs OCR on 5 degraded copies of the text from section 1, once for every saved family and once in Arial as a control. Save families in section 3 to compare them here.</p>
+        <p>Runs OCR on 5 degraded copies of the text from section 1, once for every saved family and Arial as a control. Save new families in section 3 to compare them here.</p>
         <button id="machine">Run OCR test</button>
         <pre id="mout"></pre>
       </section>
 
       <section>
         <h2>3. Evolve</h2>
-        <ol class="how">
-          <li>Pick a letter, or the whole alphabet.</li>
-          <li>Evolving changes the letter's points slightly to make a variant.</li>
-          <li>The OCR then reads the letters 6 times.</li>
-          <li>If the OCR is right more often than not the variant replaces the old letter.</li>
-        </ol>
+        <p>Pick a letter, or the whole alphabet. Evolving changes the letter's points to make a variant. The OCR reads the letters 6 times and if it is right more oftern than not the variant replaces the old letter.</p>
         <label>Letters <select id="letter"></select></label>
         <label>Stay close to the normal shape: <b id="lamv">0.5</b> <input id="lam" type="range" min="0" max="2" step="0.1" value="0.5"></label>
         <label>Generations <input id="gens" type="number" min="1" max="100" value="10"></label>
